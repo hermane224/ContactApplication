@@ -55,7 +55,6 @@ export const useApi = defineStore("api", () => {
     isAuth.value = false;
   }
 
-
   async function fetchContacts() {
     const token = Cookies.get('user_token');
     if (!token) return;
@@ -83,8 +82,6 @@ export const useApi = defineStore("api", () => {
   //   contacts.value.push(data);
   // }
 
-
-
   async function addContact(firstname, lastname, phone, email, gender) {
   const token = Cookies.get('user_token');
   if (!token) return;
@@ -103,7 +100,6 @@ export const useApi = defineStore("api", () => {
 
   contacts.value.push(data);
 }
-
 
 
 //  async function deleteContact(id) {
@@ -125,7 +121,6 @@ export const useApi = defineStore("api", () => {
 
 // }
 
-
 async function deleteContact(id) {
   const token = Cookies.get('user_token');
   if (!token) return;
@@ -146,9 +141,9 @@ async function deleteContact(id) {
       contacts.value = contacts.value.filter(contact => contact._id !== id);
       console.log("Contact supprimé :", id);
     })
-    .catch(error => {
-      console.error("Erreur lors de la suppression :", error);
-    });
+    // .catch(error => {
+    //   console.error("Erreur lors de la suppression :", error);
+    // });
 }
   return { RecTokUser, isAuth, contacts, Register, Login, Logout, fetchContacts, addContact,deleteContact };
 }
